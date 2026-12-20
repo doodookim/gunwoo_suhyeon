@@ -61,19 +61,31 @@ let seed = 20261220;
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const distToEdge = (x, y) => Math.min(...heart.map(([hx, hy]) => Math.hypot(hx - x, hy - y)));
 
-const cells = []; // {col,row,type}
+// 장식 점 후보: 하트 경계에서 반 칸 이상 안쪽인 칸만 (점이 하트 밖으로 삐져나가지 않게)
+const cand = new Map(); // row -> [{col, edge}]
 for (let row = top; row <= bottom; row++) {
   for (let col = left; col <= right; col++) {
-    const inQRZone = row >= 0 && row < inner && col >= 0 && col < inner;
+    if (row >= 0 && row < inner && col >= 0 && col < inner) continue;
     const x = qx0 + (col + 0.5) * pitch, y = qy0 - (row + 0.5) * pitch;
-    if (inQRZone) {
-      const r = row - QZ, c = col - QZ;
-      if (r >= 0 && r < N && c >= 0 && c < N && isDark(r, c)) cells.push({ col, row, type: 'qr', r, c });
-    } else if (inside(x, y)) {
-      const edge = distToEdge(x, y) < pitch * 1.1;
-      if (rand() < (edge ? 0.92 : 0.48)) cells.push({ col, row, type: 'deco' });
-    }
+    if (!inside(x, y)) continue;
+    const d = distToEdge(x, y);
+    if (d < pitch * 0.5) continue;
+    if (!cand.has(row)) cand.set(row, []);
+    cand.get(row).push({ col, edge: d < pitch * 1.5 });
   }
+}
+// 하트 아래 끝에서 점이 1개뿐인 줄은 한 줄 꼬리처럼 보이므로 제거
+const bottomRows = [...cand.keys()].filter(r => r >= inner).sort((a, b) => b - a);
+for (const r of bottomRows) { if (cand.get(r).length < 2) cand.delete(r); else break; }
+
+const cells = []; // {col,row,type}
+for (let row = 0; row < inner; row++) for (let col = 0; col < inner; col++) {
+  const r = row - QZ, c = col - QZ;
+  if (r >= 0 && r < N && c >= 0 && c < N && isDark(r, c)) cells.push({ col, row, type: 'qr', r, c });
+}
+for (const [row, list] of cand) for (const { col, edge } of list) {
+  // 테두리 한 줄은 빈틈없이 → 하트 윤곽이 또렷함, 안쪽은 랜덤
+  if (edge || rand() < 0.45) cells.push({ col, row, type: 'deco' });
 }
 
 // SVG 출력
