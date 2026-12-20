@@ -9,9 +9,10 @@
 - 2026-12-20: 레퍼런스(마름모형 하트) 방식 `qr/make-heart-qr-diamond.mjs` 추가 → **이것을 기본으로 사용**. jsQR+ZXing 검증 통과
 
 ## 다음 할 일
-- [ ] GitHub 아이디 확인 → 최종 URL 확정 (`https://<아이디>.github.io/wedding/`)
-- [ ] GitHub에 `wedding` 저장소 생성 + 임시 "준비 중" 페이지 push + Pages 활성화 (사용자 확인 필요)
-- [ ] 최종 URL로 QR 생성 → 실제 휴대폰으로 스캔 테스트
+- [x] 최종 URL 확정: **https://doodookim.github.io/gunwoo_suhyeon/** (저장소 doodookim/gunwoo_suhyeon, 처음 wedding으로 만들었다가 이름 변경)
+- [x] 2026-12-20: Public 저장소 생성, 임시 "준비 중" 페이지 push, GitHub Pages(main 브랜치 루트) 활성화
+- [x] 최종 QR 생성: qr/final/ (jsQR+ZXing 통과)
+- [ ] 실제 휴대폰(아이폰 카메라, 네이버/카카오 스캐너)으로 스캔 테스트 후 인쇄
 - [ ] 청첩장 본문 (인사말, 갤러리, 일정, 지도, 계좌, 방명록 등)
 
 ## 사용법 (Node.js, PowerShell/Git Bash 공통)
