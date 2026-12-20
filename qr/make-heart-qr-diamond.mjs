@@ -13,7 +13,7 @@ import jsQR from 'jsqr';
 import { QRCodeReader, DecodeHintType, RGBLuminanceSource, BinaryBitmap, HybridBinarizer } from '@zxing/library';
 
 const url = process.argv[2];
-const color = process.argv[3] || '#9b4a5a';
+const color = process.argv[3] || '#000000';
 const outDir = process.argv[4] || 'qr/out';
 const GAP = Number(process.argv[5] ?? 0);
 const B = Number(process.argv[6] ?? 0); // QR 바깥 장식 띠(모듈 수). 0 권장: 1 이상은 QR 여백이 사라져 인식이 불안정했음
@@ -46,7 +46,7 @@ const circles = [[R, 0], [0, R]];
 const finders = [[0, 0], [0, N - 7], [N - 7, 0]].map(([r, c]) => [r + B, c + B]);
 const nearFinder = (r, c) => finders.some(([fr, fc]) => r >= fr - 1 && r <= fr + 7 && c >= fc - 1 && c <= fc + 7);
 const inQR = (r, c, g = 0) => r >= B - g && r < B + N + g && c >= B - g && c < B + N + g;
-let seed = 20261220;
+let seed = Number(process.env.SEED ?? 20261220); // 장식 무늬 시드(환경변수 SEED로 변경 가능)
 const rand = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32);
 const lo = -Math.ceil(R) - 1;
 for (let r = lo; r < S; r++) for (let c = lo; c < S; c++) {
