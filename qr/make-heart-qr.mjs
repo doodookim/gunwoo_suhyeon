@@ -77,6 +77,13 @@ for (let row = top; row <= bottom; row++) {
 // 하트 아래 끝에서 점이 1개뿐인 줄은 한 줄 꼬리처럼 보이므로 제거
 const bottomRows = [...cand.keys()].filter(r => r >= inner).sort((a, b) => b - a);
 for (const r of bottomRows) { if (cand.get(r).length < 2) cand.delete(r); else break; }
+// 끝은 가운데 점 하나로 마무리: 맨 아래 줄 = 중앙 1점, 그 윗줄들은 빈틈없이 채워 V자로 모이게
+{
+  const centerCol = (inner - 1) / 2; // QR 영역이 x=0 중앙에 있으므로 중앙 칸
+  const rows = [...cand.keys()].sort((a, b) => b - a);
+  cand.set(rows[0] + 1, [{ col: centerCol, edge: true }]);
+  for (const r of rows.slice(0, 2)) cand.set(r, cand.get(r).map(c => ({ ...c, edge: true })));
+}
 
 const cells = []; // {col,row,type}
 for (let row = 0; row < inner; row++) for (let col = 0; col < inner; col++) {
